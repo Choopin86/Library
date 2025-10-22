@@ -10,24 +10,26 @@ let pages = document.getElementById("pages");
 let read = document.getElementById("read");
 
 //=================Book Functions=================
-function Book(title, author, pages, read) {
-  if (!new.target) {
-    throw "Book constructor must be called with new";
+class Book {
+  constructor(title, author, pages, read) {
+    if (!new.target) {
+      throw "Book constructor must be called with new";
+    }
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
+    this.id = crypto.randomUUID();
   }
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
-  this.id = crypto.randomUUID();
+
+  toggleRead() {
+    this.read = !this.read;
+  }
 }
 
 function addBookToLibrary(book) {
   myLibrary.push(book);
 }
-
-Book.prototype.toggleRead = function () {
-  this.read = !this.read;
-};
 
 //=================Initial Database=================
 const book1 = new Book("The Hobbit", "J.R.R. Tolkien", 310, true);
